@@ -1,0 +1,15 @@
+{
+  "name": "白嫖服务器 · 演示站",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "demo-site",
+      "onAutoForward": "openPreview",
+      "visibility": "public"
+    }
+  },
+  "postCreateCommand": "python3 --version",
+  "postStartCommand": "nohup python3 serve.py > /tmp/demo.log 2>&1 &",
+  "remoteUser": "vscode"
+}

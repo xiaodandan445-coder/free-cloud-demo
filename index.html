@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>这台服务器是白嫖的</title>
+<style>
+  :root{--bg:#07090d;--line:#1c2836;--txt:#d7e3ef;--dim:#6f8399;--cyan:#22d3ee;--lime:#a3e635;--amber:#fbbf24}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(900px 500px at 15% -10%,#0e2b33 0,transparent 60%),radial-gradient(700px 400px at 90% 110%,#1a1206 0,transparent 60%),var(--bg);color:var(--txt);font-family:"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:28px 18px}
+  .wrap{width:100%;max-width:760px}
+  .kicker{font-size:12px;letter-spacing:.32em;color:var(--cyan);margin-bottom:14px}
+  h1{font-size:clamp(26px,5vw,40px);line-height:1.18;font-weight:800;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:var(--lime)}
+  .sub{color:var(--dim);margin-top:10px;font-size:14px;line-height:1.7}
+  .card{margin-top:22px;background:linear-gradient(180deg,#101822,#0a0f15);border:1px solid var(--line);border-radius:16px;padding:20px 20px 8px}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed #1a2531;font-size:14px}
+  .row:last-child{border-bottom:none}
+  .k{color:var(--dim);flex:0 0 auto}
+  .v{font-family:ui-monospace,Menlo,Consolas,monospace;text-align:right;word-break:break-all}
+  .v.cy{color:var(--cyan)}
+  .clock{margin-top:18px;display:flex;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+  .clock b{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(22px,4vw,30px);color:var(--amber);letter-spacing:1px}
+  .clock span{font-size:12px;color:var(--dim)}
+  .foot{margin-top:16px;font-size:12px;color:#4a5a6b;line-height:1.8}
+  .badge{display:inline-flex;align-items:center;gap:6px;margin-top:16px;border:1px solid #1f3a2a;background:#0d1a13;color:var(--lime);padding:6px 12px;border-radius:999px;font-size:12px}
+  .dot{width:6px;height:6px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+  code{background:#121a23;padding:1px 6px;border-radius:5px;color:#9fb3c8;font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">FREE CLOUD · LIVE PROOF</div>
+  <h1>这台服务器，<em>一分钱没花</em></h1>
+  <p class="sub">页面上的每个数字都来自这台机器本身，不是截图。刷新一次，时间就往前走一次。</p>
+
+  <div class="card">
+    <div class="row"><span class="k">主机名</span><span class="v cy">{{hostname}}</span></div>
+    <div class="row"><span class="k">操作系统</span><span class="v">{{os}}</span></div>
+    <div class="row"><span class="k">内核</span><span class="v">{{kernel}}</span></div>
+    <div class="row"><span class="k">架构</span><span class="v">{{arch}}</span></div>
+    <div class="row"><span class="k">CPU</span><span class="v">{{cpu}} 核</span></div>
+    <div class="row"><span class="k">内存</span><span class="v">{{mem_gb}} GB</span></div>
+    <div class="row"><span class="k">磁盘</span><span class="v">{{disk_gb}} GB</span></div>
+    <div class="row"><span class="k">Python</span><span class="v">{{python}}</span></div>
+    <div class="row"><span class="k">服务器时间</span><span class="v">{{server_time}}</span></div>
+    <div class="row"><span class="k">已运行</span><span class="v">{{uptime}}</span></div>
+  </div>
+
+  <div class="clock">
+    <b id="clock">--:--:--</b>
+    <span>你的浏览器本地时间（和上面服务器时间对一下，就知道我跑在别的机器上）</span>
+  </div>
+
+  <div class="badge"><i class="dot"></i> 状态正常 · 服务进程存活中</div>
+
+  <p class="foot">
+    接口：<code>/api/status</code> 返回 JSON · <code>/health</code> 返回 ok<br>
+    这套东西全部零成本：机器是白嫖的，代码是一个 Python 文件，没有数据库、没有云服务。
+  </p>
+</div>
+<script>
+  function tick(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};document.getElementById('clock').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
+  tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
