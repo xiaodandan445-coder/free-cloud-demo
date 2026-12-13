@@ -60,8 +60,28 @@
   </p>
 </div>
 <script>
-  function tick(){var d=new Date(),p=function(n){return String(n).padStart(2,'0')};document.getElementById('clock').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
+  function tick(){
+    var d=new Date(),p=function(n){return String(n).padStart(2,'0')};
+    document.getElementById('clock').textContent=p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+  }
   tick();setInterval(tick,1000);
+
+  // 同一份页面两处都能用：有后端就填真数据；纯静态托管（GitHub Pages）就如实降级
+  (function(){
+    function fill(m){
+      var h=document.body.innerHTML;
+      Object.keys(m).forEach(function(k){ h=h.split('{{'+k+'}}').join(m[k]); });
+      document.body.innerHTML=h;
+    }
+    fetch('/api/status',{cache:'no-store'}).then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){
+      fill({hostname:d.hostname,os:d.os,kernel:d.kernel,arch:d.arch,cpu:d.cpu,mem_gb:d.mem_gb,disk_gb:d.disk_gb,python:d.python,server_time:d.server_time,uptime:d.uptime});
+    }).catch(function(){
+      fill({});
+      document.body.innerHTML=document.body.innerHTML.replace(/\{\{[a-z_]+\}\}/g,'—');
+      var b=document.querySelector('.badge');
+      if(b) b.innerHTML='<i class="dot"></i> 静态托管模式（GitHub Pages）· 后端未启动';
+    });
+  })();
 </script>
 </body>
 </html>
